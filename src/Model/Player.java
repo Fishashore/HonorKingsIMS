@@ -27,8 +27,13 @@ public class Player extends Person{
     public List<Hero> getOwnedHeroList() {
         return ownedHeroList;
     }
-public void addHero(Hero hero){
+
+    public void addHero(Hero hero){
         ownedHeroList.add(hero);
+    }
+
+    public boolean removeHero(Hero targetHero){
+        return ownedHeroList.remove(targetHero);
     }
 
     public Team getBelongTeam() {
@@ -38,9 +43,10 @@ public void addHero(Hero hero){
     public void setBelongTeam(Team belongTeam) {
         this.belongTeam = belongTeam;
     }
-    
+
     @Override
     public void showInfo() {
         System.out.println("player："+getName()+"，level："+level);
     }
+
 }

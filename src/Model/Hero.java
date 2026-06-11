@@ -50,6 +50,10 @@ public class Hero{
     public void addEquipment(Equipment equipment){
         equipmentList.add(equipment);
     }
+    public boolean removeEquipment(Equipment eq){
+        return equipmentList.remove(eq);
+    }
+
     public void showInfo() {
         System.out.println("Hero:"+getName()+" HP:"+hp+" ATK:"+attack);
     }

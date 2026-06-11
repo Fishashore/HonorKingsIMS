@@ -48,4 +48,8 @@ public class Team {
     public void addPlayer(Player player){
         memberList.add(player);
     }
+
+    public boolean removePlayer(Player targetPlayer){
+        return memberList.remove(targetPlayer);
+    }
 }
