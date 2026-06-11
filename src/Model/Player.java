@@ -1,0 +1,46 @@
+package Model;
+
+import java.util.List;
+import java.util.ArrayList;
+
+public class Player extends Person{
+    private int level;
+    private List<Hero> ownedHeroList;
+    private Team belongTeam;
+
+
+    public Player(){}
+    public Player(int id,String name,int level){
+        super(id,name);
+        this.level = level;
+        ownedHeroList = new ArrayList<>();
+    }
+
+    public int getLevel() {
+        return level;
+    }
+
+    public void setLevel(int level) {
+        this.level = level;
+    }
+
+    public List<Hero> getOwnedHeroList() {
+        return ownedHeroList;
+    }
+public void addHero(Hero hero){
+        ownedHeroList.add(hero);
+    }
+
+    public Team getBelongTeam() {
+        return belongTeam;
+    }
+
+    public void setBelongTeam(Team belongTeam) {
+        this.belongTeam = belongTeam;
+    }
+    
+    @Override
+    public void showInfo() {
+        System.out.println("player："+getName()+"，level："+level);
+    }
+}

@@ -1,0 +1,45 @@
+# Agent Log
+
+## Architect Agent
+### 1
+Main contribution:
+Polished wording of plan.md and gave auxiliary suggestions on document layout based on human’s finished framework.
+
+Human decision:
+I finalized all project directory structure and core plan content independently, only adopted AI’s text revision suggestion and kept my original overall design unchanged.
+
+Related commits:
+-deb4e36 Create full project directory structure and write project plan document plan.md
+### 2
+Main contribution:
+AI-Architect drafted OOP class structure and code for 7 model entities.
+Human decision:
+I independently completed all OOP design, class relationships, and field definitions. 
+Related commits:
+-623c1e3
+
+### 3
+Main contribution:
+AI-Architect conducted a comprehensive code review for 7 core classes. It found several issues: incorrect inheritance logic of Hero, lack of aggregation and association between classes, no collection and enum used, non-standard code format and incomplete relation in MatchRecord. It also provided targeted modification plans and full revised code.
+Human decision:
+I revised the wrong inheritance relationship, added List collections and class association functions, created Enum for business rules, adjusted code format and optimized MatchRecord structure following the guidance.
+Related commits:
+-4bc5eca
+
+## Testing Agent
+Main contribution:
+
+Human decision:
+
+Related commits:
+-
+
+## Implementation Agent
+Main contribution:
+
+Human decision:
+
+Related commits:
+-
+
+
