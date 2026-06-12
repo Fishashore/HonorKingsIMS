@@ -13,16 +13,20 @@ Related commits:
 ### 2
 Main contribution:
 AI-Architect drafted OOP class structure and code for 7 model entities.
+
 Human decision:
 I independently completed all OOP design, class relationships, and field definitions. 
+
 Related commits:
 -623c1e3
 
 ### 3
 Main contribution:
 AI-Architect conducted a comprehensive code review for 7 core classes. It found several issues: incorrect inheritance logic of Hero, lack of aggregation and association between classes, no collection and enum used, non-standard code format and incomplete relation in MatchRecord. It also provided targeted modification plans and full revised code.
+
 Human decision:
 I revised the wrong inheritance relationship, added List collections and class association functions, created Enum for business rules, adjusted code format and optimized MatchRecord structure following the guidance.
+
 Related commits:
 -4bc5eca
 
@@ -36,10 +40,12 @@ Related commits:
 
 ## Implementation Agent
 Main contribution:
+Provided the full initial code draft of Main startup class, including loop logic for batch object creation and basic inter-object association skeleton.
 
 Human decision:
+The auto-generated code contained mismatched constructor parameters and unreasonable team allocation rules. I located all abnormal code line by line, modified parameters, adjusted player distribution logic for each team, repaired bidirectional object binding defects, verified import declarations, and completed repeated debugging and running tests independently.
 
 Related commits:
--
+-bbd2e0a
 
 

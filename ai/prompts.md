@@ -68,7 +68,7 @@ Prompt:Please generate a complete Main startup class for my Java project, initia
 
 ### AI Response Summary
 
-AI generated the full Main class code directly. However, part of the object allocation logic, team assignment rules and collection calling details did not match my existing Model class design and preset project rules. There were also mismatches between constructor parameters and entity definitions.
+AI generated the full Main class code directly. However, part of the object allocation logic, team assignment rules and collection calling details did not match my existing Model class design and present project rules. There were also mismatches between constructor parameters and entity definitions.
 
 ### My decision
 
