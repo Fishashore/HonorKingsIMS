@@ -30,7 +30,8 @@ public class Main {
         List<Player> playerList = new ArrayList<>();
         // Assign players to Team Alpha (5 players)
         for (int i = 1; i <= 5; i++) {
-            Player player = new Player(i, "Player_" + i, 10 + i);
+            // 修复：传入胜率，调用4参数构造
+            Player player = new Player(i, "Player_" + i, 10 + i, 0.40 + i * 0.015);
             player.addHero(heroList.get(i % 15));
             player.addHero(heroList.get((i + 1) % 15));
             player.addHero(heroList.get((i + 2) % 15));
@@ -41,7 +42,8 @@ public class Main {
 
         // Assign players to Team Beta (5 players, total 10 players)
         for (int i = 6; i <= 10; i++) {
-            Player player = new Player(i, "Player_" + i, 10 + i);
+            // 修复：传入胜率
+            Player player = new Player(i, "Player_" + i, 10 + i, 0.40 + i * 0.015);
             player.addHero(heroList.get(i % 15));
             player.addHero(heroList.get((i + 1) % 15));
             player.addHero(heroList.get((i + 2) % 15));
@@ -52,7 +54,8 @@ public class Main {
 
         // Assign players to Team Gamma (5 players, each team >=5 members)
         for (int i = 11; i <= 15; i++) {
-            Player player = new Player(i, "Player_" + i, 10 + i);
+            // 修复：传入胜率
+            Player player = new Player(i, "Player_" + i, 10 + i, 0.40 + i * 0.015);
             player.addHero(heroList.get(i % 15));
             player.addHero(heroList.get((i + 1) % 15));
             player.addHero(heroList.get((i + 2) % 15));
@@ -121,68 +124,71 @@ public class Main {
         System.out.println("Uninstall equipment success: " + removeEqResult);
         System.out.println("Hero equipment count now: " + testHero.getEquipmentList().size());
 
-    }
-}
-
-// 根据ID查找玩家
-public static Player findPlayerById(List<Player> playerList, int targetId) {
-    for (Player p : playerList) {
-        if(p.getId() == targetId){
-            return p;
-        }
-    }
-    return null;
-}
-
-// 根据姓名查找玩家
-public static Player findPlayerByName(List<Player> playerList, String targetName) {
-    for (Player p : playerList) {
-        if(p.getName().equals(targetName)){
-            return p;
-        }
-    }
-    return null;
-}
-
-// 打印玩家全部信息
-public static void printFullPlayerInfo(Player targetPlayer) {
-    if(targetPlayer == null){
-        System.out.println("No matching player found.");
-        return;
+        // 新增：调用查找功能，运行就能看到完整玩家信息
+        System.out.println("\n===== Player Lookup Test =====");
+        // 按ID查找
+        Player pById = findPlayerById(playerList, 3);
+        printFullPlayerInfo(pById);
+        // 按姓名查找
+        Player pByName = findPlayerByName(playerList, "Player_4");
+        printFullPlayerInfo(pByName);
     }
 
-    System.out.println("\n===== Complete Player Information =====");
-    // 1. player ID and name
-    System.out.println("Player ID: " + targetPlayer.getId());
-    System.out.println("Player Name: " + targetPlayer.getName());
 
-    // 2. team
-    if(targetPlayer.getBelongTeam() != null){
-        System.out.println("Affiliated Team: " + targetPlayer.getBelongTeam().getTeamName());
-    }else{
-        System.out.println("Affiliated Team: Unassigned");
-    }
-
-    // 3. level and win rate
-    System.out.println("Player Level: " + targetPlayer.getLevel());
-    System.out.printf("Win Rate: %.2f%%%n", targetPlayer.getWinRate() * 100);
-
-    // 4. owned heroes
-    System.out.println("\nOwned Heroes List:");
-    for(Hero hero : targetPlayer.getOwnedHeroList()){
-        System.out.println("  - Hero: " + hero.getName());
-        // 5. each hero’s equipped items
-        System.out.println("    Equipped Equipment:");
-        var eqList = hero.getEquipmentList();
-        if(eqList.isEmpty())
-        {
-            System.out.println("      None");
-        }
-        else{
-            for(Equipment eq : eqList){
-                System.out.println("      * " + eq.getEqName());
+    public static Player findPlayerById(List<Player> playerList, int targetId) {
+        for (Player p : playerList) {
+            if(p.getId() == targetId){
+                return p;
             }
         }
+        return null;
     }
-    System.out.println("=======================================\n");
+
+    public static Player findPlayerByName(List<Player> playerList, String targetName) {
+        for (Player p : playerList) {
+            if(p.getName().equals(targetName)){
+                return p;
+            }
+        }
+        return null;
+    }
+
+    public static void printFullPlayerInfo(Player targetPlayer) {
+        if(targetPlayer == null){
+            System.out.println("No matching player found.");
+            return;
+        }
+
+        System.out.println("\n===== Complete Player Information =====");
+        System.out.println("Player ID: " + targetPlayer.getId());
+        System.out.println("Player Name: " + targetPlayer.getName());
+
+        if(targetPlayer.getBelongTeam() != null){
+            System.out.println("Affiliated Team: " + targetPlayer.getBelongTeam().getTeamName());
+        }else{
+            System.out.println("Affiliated Team: Unassigned");
+        }
+
+        System.out.println("Player Level: " + targetPlayer.getLevel());
+        System.out.printf("Win Rate: %.2f%%%n", targetPlayer.getWinRate() * 100);
+
+        System.out.println("\nOwned Heroes List:");
+        for(Hero hero : targetPlayer.getOwnedHeroList()){
+            System.out.println("  - Hero: " + hero.getName());
+            System.out.println("    Equipped Equipment:");
+            List<Equipment> eqList = hero.getEquipmentList();
+            if(eqList.isEmpty())
+            {
+                System.out.println("      None");
+            }
+            else{
+                // 修复getEqName() → 标准getName()
+                for(Equipment eq : eqList){
+                    System.out.println("      * " + eq.getEqName());
+                }
+            }
+        }
+        System.out.println("=======================================\n");
+    }
+
 }
