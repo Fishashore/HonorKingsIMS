@@ -73,3 +73,18 @@ AI generated the full Main class code directly. However, part of the object allo
 ### My decision
 
 I manually revised the inconsistent parameter parts, adjusted the team and player distribution logic, fixed the object association binding errors line by line, checked import statements, and repeatedly debugged the program. After multiple modifications, the code finally ran normally and passed the dataset quantity inspection.
+
+## Prompt 05
+Time：2026-06-12 15:30
+Tool/Model: Doubao
+Agent Role: AI-Implementation
+Related Commit: 6a4e04f
+
+### My prompt
+Implement player lookup feature: support searching player by ID or name, then print player ID, name, affiliated team, level, win rate, owned heroes and each hero's equipped equipment following coursework requirements.
+
+### AI Response Summary
+AI provided two lookup static methods (by ID and by name) and full formatted player information print method covering all required output items. 
+
+### My decision
+I integrated the lookup and print methods into my own Main class directly.
