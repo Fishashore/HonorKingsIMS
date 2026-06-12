@@ -123,3 +123,66 @@ public class Main {
 
     }
 }
+
+// 根据ID查找玩家
+public static Player findPlayerById(List<Player> playerList, int targetId) {
+    for (Player p : playerList) {
+        if(p.getId() == targetId){
+            return p;
+        }
+    }
+    return null;
+}
+
+// 根据姓名查找玩家
+public static Player findPlayerByName(List<Player> playerList, String targetName) {
+    for (Player p : playerList) {
+        if(p.getName().equals(targetName)){
+            return p;
+        }
+    }
+    return null;
+}
+
+// 打印玩家全部信息
+public static void printFullPlayerInfo(Player targetPlayer) {
+    if(targetPlayer == null){
+        System.out.println("No matching player found.");
+        return;
+    }
+
+    System.out.println("\n===== Complete Player Information =====");
+    // 1. player ID and name
+    System.out.println("Player ID: " + targetPlayer.getId());
+    System.out.println("Player Name: " + targetPlayer.getName());
+
+    // 2. team
+    if(targetPlayer.getBelongTeam() != null){
+        System.out.println("Affiliated Team: " + targetPlayer.getBelongTeam().getTeamName());
+    }else{
+        System.out.println("Affiliated Team: Unassigned");
+    }
+
+    // 3. level and win rate
+    System.out.println("Player Level: " + targetPlayer.getLevel());
+    System.out.printf("Win Rate: %.2f%%%n", targetPlayer.getWinRate() * 100);
+
+    // 4. owned heroes
+    System.out.println("\nOwned Heroes List:");
+    for(Hero hero : targetPlayer.getOwnedHeroList()){
+        System.out.println("  - Hero: " + hero.getName());
+        // 5. each hero’s equipped items
+        System.out.println("    Equipped Equipment:");
+        var eqList = hero.getEquipmentList();
+        if(eqList.isEmpty())
+        {
+            System.out.println("      None");
+        }
+        else{
+            for(Equipment eq : eqList){
+                System.out.println("      * " + eq.getEqName());
+            }
+        }
+    }
+    System.out.println("=======================================\n");
+}
