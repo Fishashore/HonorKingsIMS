@@ -194,7 +194,7 @@ public class Main {
     // 根据队伍ID查找队伍
     public static Team findTeamById(List<Team> teamList, int targetTeamId) {
         for(Team t : teamList){
-            if(t.getId() == targetTeamId){
+            if(t.getTeamId() == targetTeamId){
                 return t;
             }
         }
@@ -223,34 +223,38 @@ public class Main {
     }
 
     // 统计队伍总参赛场次
-    public static int countTeamTotalMatches(Team targetTeam, List<MatchRecord> matchRecordList) {
-        int total = 0;
-        for(MatchRecord record : matchRecordList){
-            if(record.getHomeTeam() == targetTeam || record.getAwayTeam() == targetTeam){
-                total++;
-            }
+    public static int countTeamTotalMatches(Team targetTeam, List<MatchRecord> matchRecordList){
+    int total = 0;
+    for(MatchRecord record : matchRecordList){
+        // 改用 getTeamA() / getTeamB() + getTeamId()
+        if(record.getTeamA().getTeamId() == targetTeam.getTeamId()
+                || record.getTeamB().getTeamId() == targetTeam.getTeamId()){
+            total++;
         }
-        return total;
+    }
+    return total;
     }
 
     // 计算队伍胜率
     public static double calcTeamWinRate(Team targetTeam, List<MatchRecord> matchRecordList) {
-        int total = 0;
-        int winCnt = 0;
-        for(MatchRecord record : matchRecordList){
-            boolean isHome = record.getHomeTeam() == targetTeam;
-            boolean isAway = record.getAwayTeam() == targetTeam;
-            if(!isHome && !isAway) continue;
+    int total = 0;
+    int winCnt = 0;
+    for(MatchRecord record : matchRecordList){
+        boolean isTeamA = record.getTeamA().getTeamId() == targetTeam.getTeamId();
+        boolean isTeamB = record.getTeamB().getTeamId() == targetTeam.getTeamId();
 
-            total++;
-            String res = record.getMatchResult();
-            // 主场获胜 或 客场获胜
-            if( (isHome && res.equals(MatchResult.WIN.name())) || (isAway && res.equals(MatchResult.LOSE.name())) ){
-                winCnt++;
-            }
+        if(!isTeamA && !isTeamB) continue;
+
+        total++;
+        String res = record.getMatchResult();
+        // 约定：matchResult为WIN代表A队获胜，LOSE代表B队获胜
+        if( (isTeamA && res.equals(MatchResult.WIN.name()))
+                || (isTeamB && res.equals(MatchResult.LOSE.name())) ){
+            winCnt++;
         }
-        if(total == 0) return 0.0;
-        return (double) winCnt / total;
+    }
+    if(total == 0) return 0.0;
+    return (double) winCnt / total;
     }
 
     // 获取队内等级最高队员（top player）
@@ -266,7 +270,6 @@ public class Main {
         return top;
     }
 
-    // ============ 统一打印队伍总览信息（完整按作业要求输出） ============
     public static void printTeamOverview(Team targetTeam, List<MatchRecord> matchRecordList) {
         if(targetTeam == null){
             System.out.println("Target team not found.");
