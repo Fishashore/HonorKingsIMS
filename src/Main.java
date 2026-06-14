@@ -2,15 +2,19 @@ import Model.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * 程序入口主类，负责实体初始化、功能调用、全部业务方法封装
+ */
 public class Main {
     public static void main(String[] args) {
-   
+        // ========== 1. 装备列表初始化 ==========
         List<Equipment> equipmentList = new ArrayList<>();
         for (int i = 1; i <= 20; i++) {
             Equipment equipment = new Equipment(i, "Equipment_" + i, 10 + i);
             equipmentList.add(equipment);
         }
 
+        // ========== 2. 英雄列表初始化 ==========
         List<Hero> heroList = new ArrayList<>();
         for (int i = 1; i <= 15; i++) {
             Hero hero = new Hero(i, "Hero_" + i, 2800.0 + i * 10, 180.0 + i);
@@ -19,6 +23,7 @@ public class Main {
             heroList.add(hero);
         }
 
+        // ========== 3. 三支队伍创建并装入集合 ==========
         Team teamAlpha = new Team(1, "Team_Alpha", "Coach_A");
         Team teamBeta = new Team(2, "Team_Beta", "Coach_B");
         Team teamGamma = new Team(3, "Team_Gamma", "Coach_C");
@@ -27,10 +32,11 @@ public class Main {
         teamList.add(teamBeta);
         teamList.add(teamGamma);
 
+        // ========== 4. 玩家批量创建并分配至对应队伍 ==========
         List<Player> playerList = new ArrayList<>();
-        // Assign players to Team Alpha (5 players)
+
+        // Alpha队伍 5名玩家
         for (int i = 1; i <= 5; i++) {
-            // 修复：传入胜率，调用4参数构造
             Player player = new Player(i, "Player_" + i, 10 + i, 0.40 + i * 0.015);
             player.addHero(heroList.get(i % 15));
             player.addHero(heroList.get((i + 1) % 15));
@@ -40,9 +46,8 @@ public class Main {
             playerList.add(player);
         }
 
-        // Assign players to Team Beta (5 players, total 10 players)
+        // Beta队伍 5名玩家
         for (int i = 6; i <= 10; i++) {
-            // 修复：传入胜率
             Player player = new Player(i, "Player_" + i, 10 + i, 0.40 + i * 0.015);
             player.addHero(heroList.get(i % 15));
             player.addHero(heroList.get((i + 1) % 15));
@@ -52,9 +57,8 @@ public class Main {
             playerList.add(player);
         }
 
-        // Assign players to Team Gamma (5 players, each team >=5 members)
+        // Gamma队伍 5名玩家
         for (int i = 11; i <= 15; i++) {
-            // 修复：传入胜率
             Player player = new Player(i, "Player_" + i, 10 + i, 0.40 + i * 0.015);
             player.addHero(heroList.get(i % 15));
             player.addHero(heroList.get((i + 1) % 15));
@@ -64,6 +68,7 @@ public class Main {
             playerList.add(player);
         }
 
+        // ========== 5. 比赛记录初始化 ==========
         List<MatchRecord> matchRecordList = new ArrayList<>();
         for (int i = 1; i <= 10; i++) {
             String result = (i % 2 == 0) ? MatchResult.WIN.name() : MatchResult.LOSE.name();
@@ -77,6 +82,7 @@ public class Main {
             matchRecordList.add(match);
         }
 
+        // ========== 6. 基础信息打印测试 ==========
         System.out.println("===== Administrator Info =====");
         Admin systemAdmin = new Admin(999, "SystemAdmin", "Full_Access");
         systemAdmin.showInfo();
@@ -97,13 +103,15 @@ public class Main {
         System.out.println("\n===== First Match Record =====");
         matchRecordList.get(0).showRecord();
 
-        System.out.println("\n Dataset initialization completed! All quantity requirements satisfied.");
+        System.out.println("\nDataset initialization completed! All quantity requirements satisfied.");
         System.out.println("Total Teams: " + teamList.size());
         System.out.println("Total Players: " + playerList.size());
         System.out.println("Total Heroes: " + heroList.size());
         System.out.println("Total Equipment: " + equipmentList.size());
         System.out.println("Total Match Records: " + matchRecordList.size());
 
+        // ========== 7. 删除功能测试 ==========
+        // 从队伍移除玩家
         System.out.println("\n===== Delete Player From Team =====");
         int originalMemberNum = teamAlpha.getMemberList().size();
         Player removeP = teamAlpha.getMemberList().get(0);
@@ -112,49 +120,74 @@ public class Main {
         System.out.println("Original members: " + originalMemberNum);
         System.out.println("Members after deletion: " + teamAlpha.getMemberList().size());
 
+        // 玩家移除英雄
         System.out.println("\n===== Remove Hero From Player =====");
         Hero removeH = testPlayer.getOwnedHeroList().get(0);
         boolean removeHeroResult = testPlayer.removeHero(removeH);
         System.out.println("Remove hero success: " + removeHeroResult);
         System.out.println("Player hero count now: " + testPlayer.getOwnedHeroList().size());
 
+        // 英雄卸下装备
         System.out.println("\n===== Uninstall Equipment From Hero =====");
         Equipment removeEq = testHero.getEquipmentList().get(0);
         boolean removeEqResult = testHero.removeEquipment(removeEq);
         System.out.println("Uninstall equipment success: " + removeEqResult);
         System.out.println("Hero equipment count now: " + testHero.getEquipmentList().size());
 
-        // 新增：调用查找功能，运行就能看到完整玩家信息
+        // ========== 8. 玩家查找功能测试 ==========
         System.out.println("\n===== Player Lookup Test =====");
-        // 按ID查找
         Player pById = findPlayerById(playerList, 3);
         printFullPlayerInfo(pById);
-        // 按姓名查找
+
         Player pByName = findPlayerByName(playerList, "Player_4");
         printFullPlayerInfo(pByName);
+
+        // ========== 9. 队伍总览功能测试 ==========
+        System.out.println("\n===== Team Overview Test =====");
+        Team t1 = findTeamById(teamList, 1);
+        printTeamOverview(t1, matchRecordList);
+
+        Team t2 = findTeamByName(teamList, "Team_Beta");
+        printTeamOverview(t2, matchRecordList);
     }
 
-
+    // ====================== 玩家查找相关方法 ======================
+    /**
+     * 根据玩家ID查找指定玩家
+     * @param playerList 全部玩家集合
+     * @param targetId 目标玩家ID
+     * @return 找到返回玩家对象，找不到返回null
+     */
     public static Player findPlayerById(List<Player> playerList, int targetId) {
         for (Player p : playerList) {
-            if(p.getId() == targetId){
+            if (p.getId() == targetId) {
                 return p;
             }
         }
         return null;
     }
 
+    /**
+     * 根据玩家姓名查找指定玩家
+     * @param playerList 全部玩家集合
+     * @param targetName 目标玩家名称
+     * @return 找到返回玩家对象，找不到返回null
+     */
     public static Player findPlayerByName(List<Player> playerList, String targetName) {
         for (Player p : playerList) {
-            if(p.getName().equals(targetName)){
+            if (p.getName().equals(targetName)) {
                 return p;
             }
         }
         return null;
     }
 
+    /**
+     * 打印玩家完整详细信息
+     * @param targetPlayer 待打印玩家对象
+     */
     public static void printFullPlayerInfo(Player targetPlayer) {
-        if(targetPlayer == null){
+        if (targetPlayer == null) {
             System.out.println("No matching player found.");
             return;
         }
@@ -163,9 +196,9 @@ public class Main {
         System.out.println("Player ID: " + targetPlayer.getId());
         System.out.println("Player Name: " + targetPlayer.getName());
 
-        if(targetPlayer.getBelongTeam() != null){
+        if (targetPlayer.getBelongTeam() != null) {
             System.out.println("Affiliated Team: " + targetPlayer.getBelongTeam().getTeamName());
-        }else{
+        } else {
             System.out.println("Affiliated Team: Unassigned");
         }
 
@@ -173,17 +206,14 @@ public class Main {
         System.out.printf("Win Rate: %.2f%%%n", targetPlayer.getWinRate() * 100);
 
         System.out.println("\nOwned Heroes List:");
-        for(Hero hero : targetPlayer.getOwnedHeroList()){
+        for (Hero hero : targetPlayer.getOwnedHeroList()) {
             System.out.println("  - Hero: " + hero.getName());
             System.out.println("    Equipped Equipment:");
             List<Equipment> eqList = hero.getEquipmentList();
-            if(eqList.isEmpty())
-            {
+            if (eqList.isEmpty()) {
                 System.out.println("      None");
-            }
-            else{
-                // 修复getEqName() → 标准getName()
-                for(Equipment eq : eqList){
+            } else {
+                for (Equipment eq : eqList) {
                     System.out.println("      * " + eq.getEqName());
                 }
             }
@@ -191,122 +221,167 @@ public class Main {
         System.out.println("=======================================\n");
     }
 
-    // 根据队伍ID查找队伍
+    // ====================== 队伍查找 & 统计计算方法 ======================
+    /**
+     * 根据队伍ID查找队伍
+     * @param teamList 全部队伍集合
+     * @param targetTeamId 目标队伍ID
+     * @return 找到返回队伍对象，找不到返回null
+     */
     public static Team findTeamById(List<Team> teamList, int targetTeamId) {
-        for(Team t : teamList){
-            if(t.getTeamId() == targetTeamId){
+        for (Team t : teamList) {
+            if (t.getTeamId() == targetTeamId) {
                 return t;
             }
         }
         return null;
     }
 
-    // 根据队伍名称查找队伍
+    /**
+     * 根据队伍名称查找队伍
+     * @param teamList 全部队伍集合
+     * @param targetTeamName 目标队伍名称
+     * @return 找到返回队伍对象，找不到返回null
+     */
     public static Team findTeamByName(List<Team> teamList, String targetTeamName) {
-        for(Team t : teamList){
-            if(t.getTeamName().equals(targetTeamName)){
+        for (Team t : teamList) {
+            if (t.getTeamName().equals(targetTeamName)) {
                 return t;
             }
         }
         return null;
     }
 
-    // 计算队伍队员平均等级
+    /**
+     * 计算队伍内玩家平均等级
+     * @param targetTeam 目标队伍
+     * @return 平均等级数值
+     */
     public static double calcAvgLevel(Team targetTeam) {
         List<Player> memberList = targetTeam.getMemberList();
-        if(memberList.isEmpty()) return 0.0;
+        if (memberList.isEmpty()) {
+            return 0.0;
+        }
         int sum = 0;
-        for(Player p : memberList){
+        for (Player p : memberList) {
             sum += p.getLevel();
         }
         return (double) sum / memberList.size();
     }
 
-    // 统计队伍总参赛场次
-    public static int countTeamTotalMatches(Team targetTeam, List<MatchRecord> matchRecordList){
-    int total = 0;
-    for(MatchRecord record : matchRecordList){
-        // 改用 getTeamA() / getTeamB() + getTeamId()
-        if(record.getTeamA().getTeamId() == targetTeam.getTeamId()
-                || record.getTeamB().getTeamId() == targetTeam.getTeamId()){
-            total++;
+    /**
+     * 统计该队伍总共参赛场次
+     * @param targetTeam 目标队伍
+     * @param matchRecordList 全部比赛记录
+     * @return 参赛总场次数
+     */
+    public static int countTeamTotalMatches(Team targetTeam, List<MatchRecord> matchRecordList) {
+        int total = 0;
+        for (MatchRecord record : matchRecordList) {
+            // 通过队伍唯一ID比对，规避对象地址不等问题
+            if (record.getTeamA().getTeamId() == targetTeam.getTeamId()
+                    || record.getTeamB().getTeamId() == targetTeam.getTeamId()) {
+                total++;
+            }
         }
-    }
-    return total;
+        return total;
     }
 
-    // 计算队伍胜率
+    /**
+     * 计算队伍胜率
+     * @param targetTeam 目标队伍
+     * @param matchRecordList 全部比赛记录
+     * @return 胜率小数（0~1）
+     */
     public static double calcTeamWinRate(Team targetTeam, List<MatchRecord> matchRecordList) {
-    int total = 0;
-    int winCnt = 0;
-    for(MatchRecord record : matchRecordList){
-        boolean isTeamA = record.getTeamA().getTeamId() == targetTeam.getTeamId();
-        boolean isTeamB = record.getTeamB().getTeamId() == targetTeam.getTeamId();
+        int total = 0;
+        int winCnt = 0;
+        for (MatchRecord record : matchRecordList) {
+            boolean isTeamA = record.getTeamA().getTeamId() == targetTeam.getTeamId();
+            boolean isTeamB = record.getTeamB().getTeamId() == targetTeam.getTeamId();
 
-        if(!isTeamA && !isTeamB) continue;
+            // 本场不含该队伍，跳过
+            if (!isTeamA && !isTeamB) {
+                continue;
+            }
 
-        total++;
-        String res = record.getMatchResult();
-        // 约定：matchResult为WIN代表A队获胜，LOSE代表B队获胜
-        if( (isTeamA && res.equals(MatchResult.WIN.name()))
-                || (isTeamB && res.equals(MatchResult.LOSE.name())) ){
-            winCnt++;
+            total++;
+            String res = record.getMatchResult();
+            // A队WIN则主队获胜，B队LOSE则客队获胜
+            if ((isTeamA && res.equals(MatchResult.WIN.name()))
+                    || (isTeamB && res.equals(MatchResult.LOSE.name()))) {
+                winCnt++;
+            }
         }
-    }
-    if(total == 0) return 0.0;
-    return (double) winCnt / total;
+        // 无参赛场次，胜率记0
+        if (total == 0) {
+            return 0.0;
+        }
+        return (double) winCnt / total;
     }
 
-    // 获取队内等级最高队员（top player）
+    /**
+     * 获取队内等级最高的玩家（核心队员）
+     * @param targetTeam 目标队伍
+     * @return 等级最高Player对象
+     */
     public static Player getTopPlayer(Team targetTeam) {
         List<Player> memberList = targetTeam.getMemberList();
-        if(memberList.isEmpty()) return null;
+        if (memberList.isEmpty()) {
+            return null;
+        }
         Player top = memberList.get(0);
-        for(Player p : memberList){
-            if(p.getLevel() > top.getLevel()){
+        for (Player p : memberList) {
+            if (p.getLevel() > top.getLevel()) {
                 top = p;
             }
         }
         return top;
     }
 
+    /**
+     * 完整打印队伍总览全部信息
+     * @param targetTeam 目标队伍
+     * @param matchRecordList 全部比赛记录集合
+     */
     public static void printTeamOverview(Team targetTeam, List<MatchRecord> matchRecordList) {
-        if(targetTeam == null){
+        if (targetTeam == null) {
             System.out.println("Target team not found.");
             return;
         }
+
         System.out.println("\n===== Team Overview Details =====");
-        // 1.team name
+        // 1.队伍名称
         System.out.println("Team Name: " + targetTeam.getTeamName());
 
-        // 2.all members
+        // 2.全部队员列表
         System.out.println("\nAll Team Members:");
         List<Player> members = targetTeam.getMemberList();
-        if(members.isEmpty()){
+        if (members.isEmpty()) {
             System.out.println("No players in this team");
-        }else{
-            for(Player p : members){
-                System.out.println(" - Player ID:"+p.getId()+" | Name:"+p.getName()+" | Level:"+p.getLevel());
+        } else {
+            for (Player p : members) {
+                System.out.println(" - Player ID:" + p.getId() + " | Name:" + p.getName() + " | Level:" + p.getLevel());
             }
         }
 
-        // 3.average level
+        // 3.队员平均等级
         double avgLv = calcAvgLevel(targetTeam);
         System.out.printf("\nAverage Player Level: %.2f%n", avgLv);
 
-        // 4.total matches
+        // 4.总参赛场次
         int totalMatch = countTeamTotalMatches(targetTeam, matchRecordList);
         System.out.println("Total Participated Matches: " + totalMatch);
 
-        // 5.win rate
+        // 5.队伍胜率
         double winRate = calcTeamWinRate(targetTeam, matchRecordList);
         System.out.printf("Team Win Rate: %.2f%%%n", winRate * 100);
 
-        // 6.top player
+        // 6.队内等级最高队员
         Player topP = getTopPlayer(targetTeam);
-        if(topP != null){
+        if (topP != null) {
             System.out.println("\nTop Player(Highest Level):");
-            System.out.println(" ID:"+topP.getId()+" | Name:"+topP.getName()+" | Level:"+topP.getLevel());
+            System.out.println(" ID:" + topP.getId() + " | Name:" + topP.getName() + " | Level:" + topP.getLevel());
         }
         System.out.println("===================================\n");
     }
