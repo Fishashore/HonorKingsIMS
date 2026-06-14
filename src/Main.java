@@ -149,12 +149,13 @@ public class Main {
 
         Team t2 = findTeamByName(teamList, "Team_Beta");
         printTeamOverview(t2, matchRecordList);
-    }
+
         //  ========== 10.英雄详情查询 ============
         System.out.println("\n===== Hero Detail Lookup Test =====");
         Hero targetHero = findHeroByName(heroList, "Hero_3");
         printHeroDetails(targetHero, playerList);
-
+    }
+       
     // ====================== 玩家查找相关方法 ======================
     /**
      * 根据玩家ID查找指定玩家
@@ -389,8 +390,8 @@ public class Main {
         /**
      * 根据英雄名称精确查找英雄
      * @param heroList 全局英雄集合
-     * @param heroName 目标英雄名称
-     * @return 匹配到返回Hero对象，无匹配返回null
+     * @param heroName 目标英雄完整名称
+     * @return 匹配成功返回Hero对象，无匹配返回null
      */
     public static Hero findHeroByName(List<Hero> heroList, String heroName) {
         for (Hero hero : heroList) {
@@ -402,9 +403,9 @@ public class Main {
     }
 
     /**
-     * 打印英雄完整详情信息
-     * @param targetHero 目标英雄对象
-     * @param playerList 全局玩家集合（用于筛选拥有该英雄的玩家）
+     * 打印完整英雄详情（适配你现有Hero实体字段）
+     * @param targetHero 待展示英雄对象
+     * @param playerList 全局玩家集合，筛选持有该英雄的玩家
      */
     public static void printHeroDetails(Hero targetHero, List<Player> playerList) {
         if (targetHero == null) {
@@ -413,17 +414,16 @@ public class Main {
         }
 
         System.out.println("\n===== Hero Full Details =====");
-        // 1.英雄名称 + 类型
+        // 1.英雄名称（无type字段，不再展示）
         System.out.println("Hero Name: " + targetHero.getName());
-        System.out.println("Hero Type: " + targetHero.getType());
 
-        // 2.基础属性
+        // 2.基础属性 HP、攻击力
         System.out.println("\nBase Stats:");
         System.out.printf("HP: %.2f | Attack: %.2f%n", targetHero.getHp(), targetHero.getAttack());
 
-        // 3.已穿戴/适配装备
+        // 3.已穿戴装备列表
         List<Equipment> equipList = targetHero.getEquipmentList();
-        System.out.println("\nEquipped & Compatible Equipment:");
+        System.out.println("\nEquipped Compatible Equipment:");
         if (equipList.isEmpty()) {
             System.out.println("  No equipment equipped");
         } else {
@@ -445,9 +445,9 @@ public class Main {
             System.out.println("  No player owns this hero currently");
         }
 
-        // 5.推荐出装（预留扩展位）
+        // 5.推荐出装预留扩展位
         System.out.println("\nRecommended Equipment Build:");
-        System.out.println("  [To be extended]");
+        System.out.println("  [Function reserved for future expansion]");
 
         System.out.println("========================================\n");
     }
