@@ -30,6 +30,16 @@ I revised the wrong inheritance relationship, added List collections and class a
 Related commits:
 -4bc5eca
 
+### 4
+Main contribution:
+Finished the layered architecture design for the team overview module, split independent lookup, statistics calculation and result printing sub-functions, defined method parameters and data filtering rules, and sorted out the dependency relationship with existing global entity lists.
+
+Human decision:
+I approved this design scheme, confirmed the match counting logic and the rule of selecting the highest-level player as the top player. New methods can be directly added to the Main class without modifying Model entities, so I confirm this architecture and move on to code implementation.
+
+Related commits:
+- 
+
 ## Testing Agent
 Main contribution:
 

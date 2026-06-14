@@ -103,3 +103,18 @@ The review found getter method name mismatch error and uninitialized player win 
 
 ### My decision
 According to the suggestions, I find the error in the code and revise them successful
+
+## Prompt 08
+Time：2026-06-14
+Tool/Model: Doubao
+Agent Role: AI-Architect
+Related Commit: 
+
+### My prompt
+Design the Team Overview module structure: implement team search by ID/name, calculate and print team name, member list, average level, total matches, win rate and top-level player. Split independent methods and define calculation rules, compatible with existing entity classes.
+
+### AI Response Summary
+Designed two team lookup methods and four statistical calculation sub-methods, plus a unified overview print method. 
+
+### My decision
+I confirmed the overall module architecture, approved the method division and statistical logic rules. I will follow this design to complete subsequent code implementation.

@@ -191,4 +191,120 @@ public class Main {
         System.out.println("=======================================\n");
     }
 
+    // 根据队伍ID查找队伍
+    public static Team findTeamById(List<Team> teamList, int targetTeamId) {
+        for(Team t : teamList){
+            if(t.getId() == targetTeamId){
+                return t;
+            }
+        }
+        return null;
+    }
+
+    // 根据队伍名称查找队伍
+    public static Team findTeamByName(List<Team> teamList, String targetTeamName) {
+        for(Team t : teamList){
+            if(t.getTeamName().equals(targetTeamName)){
+                return t;
+            }
+        }
+        return null;
+    }
+
+    // 计算队伍队员平均等级
+    public static double calcAvgLevel(Team targetTeam) {
+        List<Player> memberList = targetTeam.getMemberList();
+        if(memberList.isEmpty()) return 0.0;
+        int sum = 0;
+        for(Player p : memberList){
+            sum += p.getLevel();
+        }
+        return (double) sum / memberList.size();
+    }
+
+    // 统计队伍总参赛场次
+    public static int countTeamTotalMatches(Team targetTeam, List<MatchRecord> matchRecordList) {
+        int total = 0;
+        for(MatchRecord record : matchRecordList){
+            if(record.getHomeTeam() == targetTeam || record.getAwayTeam() == targetTeam){
+                total++;
+            }
+        }
+        return total;
+    }
+
+    // 计算队伍胜率
+    public static double calcTeamWinRate(Team targetTeam, List<MatchRecord> matchRecordList) {
+        int total = 0;
+        int winCnt = 0;
+        for(MatchRecord record : matchRecordList){
+            boolean isHome = record.getHomeTeam() == targetTeam;
+            boolean isAway = record.getAwayTeam() == targetTeam;
+            if(!isHome && !isAway) continue;
+
+            total++;
+            String res = record.getMatchResult();
+            // 主场获胜 或 客场获胜
+            if( (isHome && res.equals(MatchResult.WIN.name())) || (isAway && res.equals(MatchResult.LOSE.name())) ){
+                winCnt++;
+            }
+        }
+        if(total == 0) return 0.0;
+        return (double) winCnt / total;
+    }
+
+    // 获取队内等级最高队员（top player）
+    public static Player getTopPlayer(Team targetTeam) {
+        List<Player> memberList = targetTeam.getMemberList();
+        if(memberList.isEmpty()) return null;
+        Player top = memberList.get(0);
+        for(Player p : memberList){
+            if(p.getLevel() > top.getLevel()){
+                top = p;
+            }
+        }
+        return top;
+    }
+
+    // ============ 统一打印队伍总览信息（完整按作业要求输出） ============
+    public static void printTeamOverview(Team targetTeam, List<MatchRecord> matchRecordList) {
+        if(targetTeam == null){
+            System.out.println("Target team not found.");
+            return;
+        }
+        System.out.println("\n===== Team Overview Details =====");
+        // 1.team name
+        System.out.println("Team Name: " + targetTeam.getTeamName());
+
+        // 2.all members
+        System.out.println("\nAll Team Members:");
+        List<Player> members = targetTeam.getMemberList();
+        if(members.isEmpty()){
+            System.out.println("No players in this team");
+        }else{
+            for(Player p : members){
+                System.out.println(" - Player ID:"+p.getId()+" | Name:"+p.getName()+" | Level:"+p.getLevel());
+            }
+        }
+
+        // 3.average level
+        double avgLv = calcAvgLevel(targetTeam);
+        System.out.printf("\nAverage Player Level: %.2f%n", avgLv);
+
+        // 4.total matches
+        int totalMatch = countTeamTotalMatches(targetTeam, matchRecordList);
+        System.out.println("Total Participated Matches: " + totalMatch);
+
+        // 5.win rate
+        double winRate = calcTeamWinRate(targetTeam, matchRecordList);
+        System.out.printf("Team Win Rate: %.2f%%%n", winRate * 100);
+
+        // 6.top player
+        Player topP = getTopPlayer(targetTeam);
+        if(topP != null){
+            System.out.println("\nTop Player(Highest Level):");
+            System.out.println(" ID:"+topP.getId()+" | Name:"+topP.getName()+" | Level:"+topP.getLevel());
+        }
+        System.out.println("===================================\n");
+    }
 }
