@@ -153,3 +153,83 @@ Complete match record information outputs successfully
 
 Result:
 Pass
+
+## Test 13: Team Match Statistics Calculation
+Input:
+Calculate total match count and win rate for Team_Alpha
+Expected:
+Valid non-negative integer match quantity and normal decimal win rate
+Actual:
+Match counting logic referenced wrong getter method at first, teamA/teamB access error, statistics value failed to compute
+Result:
+Fail
+
+## Test 14: Team Overview Full Display
+Input:
+Call printTeamOverview() to print full stats of Team_Beta
+Expected:
+Team name, member list, average level, match count, win rate and top player all printed
+Actual:
+Average level calculation division by empty member list triggered exception, top player info missing
+Result:
+Fail
+
+## Test 15: Hero Lookup By Exact Name
+Input:
+Search hero named "Hero_3" and output hero details
+Expected:
+Hero base stats, equipped equipment and owning players fully displayed
+Actual:
+Typo in hero name parameter input, cannot locate target hero, detail content not printed
+Result:
+Fail
+
+## Test 16: Hero Details Full Content Verify
+Input:
+Locate valid hero and trigger detail print function
+Expected:
+HP, attack value, equipment list, owner players and recommended equipment placeholder all show up
+Actual:
+Owning player traversal loop logic error, no player data displayed; remaining content normal
+Result:
+Fail
+
+## Test 17: Fix Team Statistics & Retest
+Input:
+Revise team getter calling code, correct team ID comparison logic and re-run statistics
+Expected:
+Match count and win rate compute accurately
+Actual:
+Total matches and team win rate output correct numerical values
+Result:
+Pass
+
+## Test 18: Retest Team Overview Print
+Input:
+Add empty member list judgment protection, re-execute team overview print
+Expected:
+All six blocks of team overview information output completely
+Actual:
+Every required module displays correctly without exceptions
+Result:
+Pass
+
+## Test 19: Hero Name Lookup Retest
+Input:
+Correct hero name string to exact match "Hero_3" and call lookup method again
+Expected:
+Target hero successfully matched and detail panel printed
+Actual:
+Hero found normally, detail page fully rendered
+Result:
+Pass
+
+## Test 20: Equipment Usage Ranking
+Input:
+Sort all equipment by the number of equipped heroes in descending order
+Expected:
+Complete ranking table with rank number, equipment name and usage count printed neatly
+Actual:
+Ranking sorted correctly, statistics count accurate, table layout intact
+Result:
+Pass

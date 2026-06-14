@@ -154,6 +154,11 @@ public class Main {
         System.out.println("\n===== Hero Detail Lookup Test =====");
         Hero targetHero = findHeroByName(heroList, "Hero_3");
         printHeroDetails(targetHero, playerList);
+
+        // 排行榜：取前8名，按胜率排序
+        printPlayerLeaderboard(playerList, 8, 1);
+        // 排行榜：取前10名，按等级排序
+        printPlayerLeaderboard(playerList, 10, 2);
     }
        
     // ====================== 玩家查找相关方法 ======================
@@ -403,7 +408,7 @@ public class Main {
     }
 
     /**
-     * 打印完整英雄详情（适配你现有Hero实体字段）
+     * 打印完整英雄详情
      * @param targetHero 待展示英雄对象
      * @param playerList 全局玩家集合，筛选持有该英雄的玩家
      */
@@ -414,7 +419,7 @@ public class Main {
         }
 
         System.out.println("\n===== Hero Full Details =====");
-        // 1.英雄名称（无type字段，不再展示）
+        // 1.英雄名称
         System.out.println("Hero Name: " + targetHero.getName());
 
         // 2.基础属性 HP、攻击力
@@ -450,5 +455,72 @@ public class Main {
         System.out.println("  [Function reserved for future expansion]");
 
         System.out.println("========================================\n");
+    }
+        /**
+     * 玩家排行榜通用打印入口
+     * @param playerList 全局玩家集合
+     * @param topN 展示前N名
+     * @param sortType 排序标识：1胜率 2等级 3自定义评分
+     */
+    public static void printPlayerLeaderboard(List<Player> playerList, int topN, int sortType) {
+        // 复制一份新列表，不修改原集合
+        List<Player> playerCopy = new ArrayList<>(playerList);
+
+        // 多分支排序
+        switch (sortType) {
+            case 1:
+                // 胜率降序，同分按ID升序
+                playerCopy.sort((p1, p2) -> {
+                    if (Double.compare(p2.getWinRate(), p1.getWinRate()) != 0) {
+                        return Double.compare(p2.getWinRate(), p1.getWinRate());
+                    } else {
+                        return Integer.compare(p1.getId(), p2.getId());
+                    }
+                });
+                break;
+            case 2:
+                // 等级降序，同分按ID升序
+                playerCopy.sort((p1, p2) -> {
+                    if (Integer.compare(p2.getLevel(), p1.getLevel()) != 0) {
+                        return Integer.compare(p2.getLevel(), p1.getLevel());
+                    } else {
+                        return Integer.compare(p1.getId(), p2.getId());
+                    }
+                });
+                break;
+            case 3:
+                // 自定义评分降序
+                playerCopy.sort((p1, p2) -> {
+                    double score1 = p1.getLevel() * 100 + p1.getWinRate() * 500;
+                    double score2 = p2.getLevel() * 100 + p2.getWinRate() * 500;
+                    if (Double.compare(score2, score1) != 0) {
+                        return Double.compare(score2, score1);
+                    } else {
+                        return Integer.compare(p1.getId(), p2.getId());
+                    }
+                });
+                break;
+            default:
+                System.out.println("Invalid sort type");
+                return;
+        }
+
+        // 限制最多输出topN条
+        int showCount = Math.min(topN, playerCopy.size());
+
+        System.out.println("\n===== Player Leaderboard (Top " + showCount + ") =====");
+        System.out.printf("%-5s | %-6s | %-8s | %-10s%n", "Rank", "ID", "Name", "Sort Value");
+        System.out.println("--------------------------------------------------------");
+        for (int i = 0; i < showCount; i++) {
+            Player p = playerCopy.get(i);
+            String valText;
+            if (sortType == 1) valText = String.format("%.2f%%", p.getWinRate()*100);
+            else if (sortType == 2) valText = p.getLevel()+"";
+            else valText = String.format("%.1f", p.getLevel()*100 + p.getWinRate()*500);
+
+            System.out.printf("%-5d | %-6d | %-8s | %-10s%n",
+                    i+1, p.getId(), p.getName(), valText);
+        }
+        System.out.println("========================================================\n");
     }
 }
