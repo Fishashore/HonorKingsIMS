@@ -108,7 +108,7 @@ According to the suggestions, I find the error in the code and revise them succe
 Time：2026-06-14
 Tool/Model: Doubao
 Agent Role: AI-Architect
-Related Commit: 
+Related Commit: 875b39e
 
 ### My prompt
 Design the Team Overview module structure: implement team search by ID/name, calculate and print team name, member list, average level, total matches, win rate and top-level player. Split independent methods and define calculation rules, compatible with existing entity classes.
@@ -118,3 +118,18 @@ Designed two team lookup methods and four statistical calculation sub-methods, p
 
 ### My decision
 I confirmed the overall module architecture, approved the method division and statistical logic rules. I will follow this design to complete subsequent code implementation.
+
+## Prompt 09
+Time：2026-06-14
+Tool/Model: Doubao
+Agent Role: AI-Review
+Related Commit: 3b10ad2
+
+### My prompt
+Check the team match statistics code, there exists method name mismatch 
+
+### AI Response Summary
+Provided fully corrected count total matches and win rate calculation methods, adjusted team judgment variables to isTeamA/isTeamB, kept original win/lose judgment rule unchanged.
+
+### My decision
+I replaced the two statistical methods in Main class with the corrected code, checked every getter name and team ID comparison logic line by line, recompiled and ran the program. The team total match count and win rate calculate normally now, all team overview display items output completely as required.

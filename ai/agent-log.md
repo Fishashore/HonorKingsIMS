@@ -38,7 +38,7 @@ Human decision:
 I approved this design scheme, confirmed the match counting logic and the rule of selecting the highest-level player as the top player. New methods can be directly added to the Main class without modifying Model entities, so I confirm this architecture and move on to code implementation.
 
 Related commits:
-- 
+- 875b39e
 
 ## Testing Agent
 Main contribution:
@@ -66,4 +66,14 @@ Human decision:
 I manually embedded all auxiliary code into the existing project structure, adjusted Player creation parameters to initialize win rate correctly.
 Related commits:
 - 6a4e04f
+
+### 3
+MAin contribution:
+Completed full code inspection for team overview statistics module, located three compile & logic bugs.
+
+Human decision:
+I manually replaced the buggy code segments with revised code, verified each getter call matches my own Team and MatchRecord entity classes one by one, ran the program repeatedly to verify match counting and win rate calculation take effect correctly. Code replacement, self-check and running verification were all finished manually.
+
+Related commits:
+- 3b10ad2
 
