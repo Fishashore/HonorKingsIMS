@@ -147,3 +147,4 @@ List all test points one by one, check initialization quantity, deletion result,
 
 ### My decision
 I executed the whole program repeatedly, checked all console output content and numerical results are exactly the same as before reformatting. Every test item passes, formatting and comment adding did not bring any functional error.
+

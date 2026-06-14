@@ -150,6 +150,10 @@ public class Main {
         Team t2 = findTeamByName(teamList, "Team_Beta");
         printTeamOverview(t2, matchRecordList);
     }
+        //  ========== 10.英雄详情查询 ============
+        System.out.println("\n===== Hero Detail Lookup Test =====");
+        Hero targetHero = findHeroByName(heroList, "Hero_3");
+        printHeroDetails(targetHero, playerList);
 
     // ====================== 玩家查找相关方法 ======================
     /**
@@ -381,5 +385,70 @@ public class Main {
             System.out.println(" ID:" + topP.getId() + " | Name:" + topP.getName() + " | Level:" + topP.getLevel());
         }
         System.out.println("===================================\n");
+    }
+        /**
+     * 根据英雄名称精确查找英雄
+     * @param heroList 全局英雄集合
+     * @param heroName 目标英雄名称
+     * @return 匹配到返回Hero对象，无匹配返回null
+     */
+    public static Hero findHeroByName(List<Hero> heroList, String heroName) {
+        for (Hero hero : heroList) {
+            if (hero.getName().equals(heroName)) {
+                return hero;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * 打印英雄完整详情信息
+     * @param targetHero 目标英雄对象
+     * @param playerList 全局玩家集合（用于筛选拥有该英雄的玩家）
+     */
+    public static void printHeroDetails(Hero targetHero, List<Player> playerList) {
+        if (targetHero == null) {
+            System.out.println("Target hero not found.");
+            return;
+        }
+
+        System.out.println("\n===== Hero Full Details =====");
+        // 1.英雄名称 + 类型
+        System.out.println("Hero Name: " + targetHero.getName());
+        System.out.println("Hero Type: " + targetHero.getType());
+
+        // 2.基础属性
+        System.out.println("\nBase Stats:");
+        System.out.printf("HP: %.2f | Attack: %.2f%n", targetHero.getHp(), targetHero.getAttack());
+
+        // 3.已穿戴/适配装备
+        List<Equipment> equipList = targetHero.getEquipmentList();
+        System.out.println("\nEquipped & Compatible Equipment:");
+        if (equipList.isEmpty()) {
+            System.out.println("  No equipment equipped");
+        } else {
+            for (Equipment eq : equipList) {
+                System.out.println("  - " + eq.getEqName());
+            }
+        }
+
+        // 4.拥有该英雄的全部玩家
+        System.out.println("\nPlayers who own this hero:");
+        boolean hasOwner = false;
+        for (Player p : playerList) {
+            if (p.getOwnedHeroList().contains(targetHero)) {
+                System.out.println("  Player ID:" + p.getId() + " | Name:" + p.getName());
+                hasOwner = true;
+            }
+        }
+        if (!hasOwner) {
+            System.out.println("  No player owns this hero currently");
+        }
+
+        // 5.推荐出装（预留扩展位）
+        System.out.println("\nRecommended Equipment Build:");
+        System.out.println("  [To be extended]");
+
+        System.out.println("========================================\n");
     }
 }
