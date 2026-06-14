@@ -338,7 +338,6 @@ public class Main {
         }
         return top;
     }
-
     /**
      * 完整打印队伍总览全部信息
      * @param targetTeam 目标队伍
@@ -349,7 +348,6 @@ public class Main {
             System.out.println("Target team not found.");
             return;
         }
-
         System.out.println("\n===== Team Overview Details =====");
         // 1.队伍名称
         System.out.println("Team Name: " + targetTeam.getTeamName());
@@ -364,7 +362,6 @@ public class Main {
                 System.out.println(" - Player ID:" + p.getId() + " | Name:" + p.getName() + " | Level:" + p.getLevel());
             }
         }
-
         // 3.队员平均等级
         double avgLv = calcAvgLevel(targetTeam);
         System.out.printf("\nAverage Player Level: %.2f%n", avgLv);
