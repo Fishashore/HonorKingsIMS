@@ -137,7 +137,7 @@ I replaced the two statistical methods in Main class with the corrected code, ch
 ## Prompt 10
 Time：2026-06-14
 Tool/Model: Testing Agent
-Related Commit: 
+Related Commit: 0c380b0
 
 ### My prompt
 Verify all modules after code reformatting and comment adding: entity initialization, delete operations, player lookup, team overview statistics, check every function output is consistent with before optimization, no new bugs introduced.
@@ -148,3 +148,16 @@ List all test points one by one, check initialization quantity, deletion result,
 ### My decision
 I executed the whole program repeatedly, checked all console output content and numerical results are exactly the same as before reformatting. Every test item passes, formatting and comment adding did not bring any functional error.
 
+## Prompt 11
+Time：2026-06-14
+Tool/Model: Implement Agent
+Related Commit: 0c635a1
+
+### My prompt
+Write hero lookup-by-name and detail print methods. My Hero class has no type field; implement base stats, equipped equipment, owning players, plus reserved recommended equipment slot, add null check and test call code.
+
+### AI Response Summary
+Built name lookup and detail print static methods, removed hero type output to match entity structure, added boundary checks, implemented all required display items and supplied test code.
+
+### My decision
+I manually used methods into the Main class and checked each getter method matches my own entity classes. I manually ran the program and triggered the hero lookup test myself, confirmed all hero detail contents printed completely and stably with no runtime exceptions.

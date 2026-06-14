@@ -48,7 +48,7 @@ Human decision:
 I ran the optimized code and compared running results with the original version manually, verified all functions including data initialization, deletion, player search and team overview statistics work normally. Full verification finished manually, all test cases passed.
 
 Related commits:
-- 
+- 0c380b0
 
 ## Implementation Agent
 ### 1
@@ -79,3 +79,12 @@ I manually replaced the buggy code segments with revised code, verified each get
 Related commits:
 - 3b10ad2
 
+### 4
+Main contribution:
+Coded hero searching and detail printing static methods strictly according to the confirmed architecture. Adjusted display items to fit the actual Hero entity fields, added protection logic for null hero, empty equipment list and no owning players, and supplied test invocation code.
+
+Human decision:
+I integrated the new methods into existing Main class, checked parameter passing with global heroList and playerList, ran the program for verification. Hero name search and full detail display run normally, meets the coursework requirements entirely. Code integration and runtime verification were finished manually.
+
+Related commits:
+- 0c635a1
