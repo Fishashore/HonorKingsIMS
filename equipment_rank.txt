@@ -1,0 +1,22 @@
+======== Equipment Usage Ranking ========
+Rank | Equipment Name | Hero Usage Count
+1 | Equipment_14 | 2
+2 | Equipment_9 | 2
+3 | Equipment_11 | 2
+4 | Equipment_13 | 2
+5 | Equipment_5 | 2
+6 | Equipment_12 | 2
+7 | Equipment_8 | 2
+8 | Equipment_7 | 2
+9 | Equipment_6 | 2
+10 | Equipment_16 | 2
+11 | Equipment_15 | 2
+12 | Equipment_10 | 2
+13 | Equipment_2 | 1
+14 | Equipment_3 | 1
+15 | Equipment_19 | 1
+16 | Equipment_17 | 1
+17 | Equipment_18 | 1
+18 | Equipment_4 | 1
+19 | Equipment_20 | 0
+20 | Equipment_1 | 0

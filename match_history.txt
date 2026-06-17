@@ -1,0 +1,7 @@
+======== Match History - Team_Beta ========
+Match Date | Opponent Team | Match Result
+2026-06-14 | Team_Gamma | WIN
+2026-06-16 | Team_Alpha | LOSE
+2026-06-17 | Team_Gamma | LOSE
+2026-06-19 | Team_Alpha | WIN
+2026-06-20 | Team_Gamma | WIN

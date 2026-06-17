@@ -233,3 +233,14 @@ Actual:
 Ranking sorted correctly, statistics count accurate, table layout intact
 Result:
 Pass
+
+## Test 21: Team Recent Match History Output
+Input:
+Call printTeamRecentMatches() to query the latest 4 matches of Team_Alpha
+Expected:
+A formatted table showing match date, rival team name and match result for each record
+Actual:
+Complete match history table printed with accurate sorted records and neat layout
+Result:
+Pass
+
