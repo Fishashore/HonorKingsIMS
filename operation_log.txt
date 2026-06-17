@@ -32,3 +32,5 @@
 [2026-06-17 15:38:46] Execute Function 2: Player search
 [2026-06-17 15:38:54] Execute Function 1: Print basic entity information
 [2026-06-17 15:39:16] Program closed normally by user
+[2026-06-17 17:33:53] Program startup: Read data from data_save.txt
+[2026-06-17 17:33:59] Program closed normally by user
