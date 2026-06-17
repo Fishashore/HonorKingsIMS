@@ -1,6 +1,8 @@
 import Model.*;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 程序入口主类，负责实体初始化、功能调用、全部业务方法封装
@@ -176,6 +178,13 @@ public class Main {
 
         // 普通玩家尝试执行删除操作（无权限拦截）
         playerOperate(loginPlayer, "delete");
+
+        // ========== 12 装备使用量排名测试 ==========
+        printEquipmentUsageRanking();
+
+        // ========== 13 队伍最近N场对局记录测试（查询Team_Alpha最近4场） ==========
+        Team queryTeam = findTeamById(teamList, 1);
+        printTeamRecentMatches(queryTeam, 4);
     }
        
     // ====================== 玩家查找相关方法 ======================
@@ -661,5 +670,79 @@ public class Main {
         System.out.println("\nPublic hero, team and leaderboard data displayed");
         // 可在这里调用排行榜、队伍列表等公开接口
     }
+// ====================== Equipment Statistics: Rank by hero usage count ======================
+/**
+ * Count how many heroes use each equipment, sort equipment descending by usage quantity
+ * Ranking Formula: Sort key = total number of heroes that equipped this equipment
+ */
+public static void printEquipmentUsageRanking() {
+    Map<Equipment, Integer> equipUsageCount = new HashMap<>();
+    for (Equipment eq : equipmentList) {
+        equipUsageCount.put(eq, 0);
+    }
+    // Count each hero's equipped equipment
+    for (Hero hero : heroList) {
+        List<Equipment> heroEquips = hero.getEquipmentList();
+        for (Equipment eq : heroEquips) {
+            equipUsageCount.put(eq, equipUsageCount.get(eq) + 1);
+        }
+    }
+    // Sort equipment from highest usage to lowest
+    List<Map.Entry<Equipment, Integer>> sortedEquipList = new ArrayList<>(equipUsageCount.entrySet());
+    sortedEquipList.sort((e1, e2) -> Integer.compare(e2.getValue(), e1.getValue()));
 
+    System.out.println("\n===== 5.4 Equipment Usage Ranking (Metric: Number of heroes using it) =====");
+    System.out.printf("%-4s | %-15s | Hero Usage Count%n", "Rank", "Equipment Name");
+    System.out.println("------------------------------------------------------");
+    int rank = 1;
+    for (Map.Entry<Equipment, Integer> entry : sortedEquipList) {
+        Equipment eq = entry.getKey();
+        int count = entry.getValue();
+        System.out.printf("%-4d | %-15s | %d%n", rank, eq.getEqName(), count);
+        rank++;
+    }
+    System.out.println("======================================================================\n");
+}
+
+// ======================  Match History: Get last N matches of target team ======================
+/**
+ * Query latest N match records of target team, print opponent, date, final result
+ * @param targetTeam target team to query match history
+ * @param limitN show latest N matches
+ */
+public static void printTeamRecentMatches(Team targetTeam, int limitN) {
+    List<MatchRecord> teamAllMatches = new ArrayList<>();
+    // Filter all matches that this team participated
+    for (MatchRecord record : matchRecordList) {
+        boolean isTeamA = record.getTeamA().getTeamId() == targetTeam.getTeamId();
+        boolean isTeamB = record.getTeamB().getTeamId() == targetTeam.getTeamId();
+        if (isTeamA || isTeamB) {
+            teamAllMatches.add(record);
+        }
+    }
+    // Take latest N records (match list ordered by creation date ascending)
+    int startIndex = Math.max(0, teamAllMatches.size() - limitN);
+    List<MatchRecord> recentMatches = teamAllMatches.subList(startIndex, teamAllMatches.size());
+
+    System.out.printf("\n===== 5.5 Last %d Match History of %s =====%n", limitN, targetTeam.getTeamName());
+    System.out.printf("%-12s | Opponent Team | Match Result%n", "Match Date");
+    System.out.println("------------------------------------------------------");
+    for (MatchRecord match : recentMatches) {
+        Team opponent;
+        if (match.getTeamA().getTeamId() == targetTeam.getTeamId()) {
+            opponent = match.getTeamB();
+        } else {
+            opponent = match.getTeamA();
+        }
+        String resultText;
+        if ((match.getTeamA().getTeamId() == targetTeam.getTeamId() && MatchResult.WIN.name().equals(match.getMatchResult()))
+                || (match.getTeamB().getTeamId() == targetTeam.getTeamId() && MatchResult.LOSE.name().equals(match.getMatchResult()))) {
+            resultText = "WIN";
+        } else {
+            resultText = "LOSE";
+        }
+        System.out.printf("%-12s | %-13s | %s%n", match.getMatchDate(), opponent.getTeamName(), resultText);
+    }
+    System.out.println("======================================================\n");
+}
 }
