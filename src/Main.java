@@ -15,14 +15,14 @@ public class Main {
     public static List<MatchRecord> matchRecordList;
     public static void main(String[] args) {
         // ========== 1. 装备列表初始化 ==========
-        List<Equipment> equipmentList = new ArrayList<>();
+        equipmentList = new ArrayList<>();
         for (int i = 1; i <= 20; i++) {
             Equipment equipment = new Equipment(i, "Equipment_" + i, 10 + i);
             equipmentList.add(equipment);
         }
 
         // ========== 2. 英雄列表初始化 ==========
-        List<Hero> heroList = new ArrayList<>();
+        heroList = new ArrayList<>();
         for (int i = 1; i <= 15; i++) {
             Hero hero = new Hero(i, "Hero_" + i, 2800.0 + i * 10, 180.0 + i);
             hero.addEquipment(equipmentList.get(i % 20));
@@ -34,13 +34,13 @@ public class Main {
         Team teamAlpha = new Team(1, "Team_Alpha", "Coach_A");
         Team teamBeta = new Team(2, "Team_Beta", "Coach_B");
         Team teamGamma = new Team(3, "Team_Gamma", "Coach_C");
-        List<Team> teamList = new ArrayList<>();
+        teamList = new ArrayList<>();
         teamList.add(teamAlpha);
         teamList.add(teamBeta);
         teamList.add(teamGamma);
 
         // ========== 4. 玩家批量创建并分配至对应队伍 ==========
-        List<Player> playerList = new ArrayList<>();
+        playerList = new ArrayList<>();
 
         // Alpha队伍 5名玩家
         for (int i = 1; i <= 5; i++) {
@@ -76,7 +76,7 @@ public class Main {
         }
 
         // ========== 5. 比赛记录初始化 ==========
-        List<MatchRecord> matchRecordList = new ArrayList<>();
+        matchRecordList = new ArrayList<>();
         for (int i = 1; i <= 10; i++) {
             String result = (i % 2 == 0) ? MatchResult.WIN.name() : MatchResult.LOSE.name();
             MatchRecord match = new MatchRecord(
@@ -691,7 +691,7 @@ public static void printEquipmentUsageRanking() {
     List<Map.Entry<Equipment, Integer>> sortedEquipList = new ArrayList<>(equipUsageCount.entrySet());
     sortedEquipList.sort((e1, e2) -> Integer.compare(e2.getValue(), e1.getValue()));
 
-    System.out.println("\n===== 5.4 Equipment Usage Ranking (Metric: Number of heroes using it) =====");
+    System.out.println("\n======== Equipment Usage Ranking (Metric: Number of heroes using it) =====");
     System.out.printf("%-4s | %-15s | Hero Usage Count%n", "Rank", "Equipment Name");
     System.out.println("------------------------------------------------------");
     int rank = 1;
@@ -724,7 +724,7 @@ public static void printTeamRecentMatches(Team targetTeam, int limitN) {
     int startIndex = Math.max(0, teamAllMatches.size() - limitN);
     List<MatchRecord> recentMatches = teamAllMatches.subList(startIndex, teamAllMatches.size());
 
-    System.out.printf("\n===== 5.5 Last %d Match History of %s =====%n", limitN, targetTeam.getTeamName());
+    System.out.printf("\n=======  Last %d Match History of %s =====%n", limitN, targetTeam.getTeamName());
     System.out.printf("%-12s | Opponent Team | Match Result%n", "Match Date");
     System.out.println("------------------------------------------------------");
     for (MatchRecord match : recentMatches) {
