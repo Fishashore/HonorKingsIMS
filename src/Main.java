@@ -166,7 +166,6 @@ public class Main {
         printPlayerLeaderboard(playerList, 10, 2);
 
         // ========== 11.权限管理功能测试 ==========
-        Admin rootAdmin = new Admin(999, "SystemAdmin", "Full_Access");
         // 管理员新增玩家测试
         Player newTestPlayer = new Player(16, "Player_16", 13, 0.48);
         adminOperate(systemAdmin, "add", newTestPlayer);

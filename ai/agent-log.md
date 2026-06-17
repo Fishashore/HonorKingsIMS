@@ -41,6 +41,7 @@ Related commits:
 - 875b39e
 
 ## Testing Agent
+### 01
 Main contribution:
 Sorted full check list for all functional modules, confirmed the scope of modification is only code indentation, annotation addition and module splitting, predicted no logic change will occur.
 
@@ -49,6 +50,20 @@ I ran the optimized code and compared running results with the original version 
 
 Related commits:
 - 0c380b0
+
+### 02
+Main contribution:
+Detect two critical hidden bugs:
+1. Local List variables inside main() shadow static global collections, causing add/delete admin functions to operate empty lists.
+2. Redundant duplicate Admin variable rootAdmin created in permission test segment, waste memory and redundant declaration.
+Provide full refactored Main class code to fix variable scope issue and clean redundant code.
+
+Human decision:
+ Remove all local List declaration lines inside main(), assign value directly to static global lists;
+ Verify admin add new player function works normally, all static collection data synchronized correctly, no duplicate variable compile errors, all functional test cases pass without runtime exceptions.
+
+Related decision:
+
 
 ## Implementation Agent
 ### 1
@@ -89,4 +104,3 @@ I integrated the new methods into existing Main class, checked parameter passing
 Related commits:
 - 0c635a1
 
-### 5
