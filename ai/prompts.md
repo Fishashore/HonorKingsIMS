@@ -176,3 +176,17 @@ Clean all invalid bugs: parameter labels in constructor and method parameters.
 
 ### My decision
 I manually overwrite the whole Main.java file with the repaired complete code provided by Test-Agent.
+
+## Prompts 13
+Time: 2026-06-17
+Tool/Model:Ghatgpt
+Related Commit:
+
+### My prompt
+Act as AI-Review to audit Main.java code, find why the newly added equipment ranking and match history modules have no valid data output, locate the core error, provide minimal fix code and explain the bug principle.
+
+### AI Response Summary
+full code scanning, identified the variable shadowing issue between local collection variables and static global lists, explained how this scope conflict isolated program data.
+
+### My decision
+I analyzed the review conclusion from AI-Review, manually modified the collection initialization code in main function.

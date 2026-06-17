@@ -670,12 +670,12 @@ public class Main {
         System.out.println("\nPublic hero, team and leaderboard data displayed");
         // 可在这里调用排行榜、队伍列表等公开接口
     }
-// ====================== Equipment Statistics: Rank by hero usage count ======================
-/**
- * Count how many heroes use each equipment, sort equipment descending by usage quantity
- * Ranking Formula: Sort key = total number of heroes that equipped this equipment
- */
-public static void printEquipmentUsageRanking() {
+    // ====================== Equipment Statistics: Rank by hero usage count ======================
+    /**
+     * Count how many heroes use each equipment, sort equipment descending by usage quantity
+     * Ranking Formula: Sort key = total number of heroes that equipped this equipment
+     */
+    public static void printEquipmentUsageRanking() {
     Map<Equipment, Integer> equipUsageCount = new HashMap<>();
     for (Equipment eq : equipmentList) {
         equipUsageCount.put(eq, 0);
@@ -702,47 +702,47 @@ public static void printEquipmentUsageRanking() {
         rank++;
     }
     System.out.println("======================================================================\n");
-}
-
-// ======================  Match History: Get last N matches of target team ======================
-/**
- * Query latest N match records of target team, print opponent, date, final result
- * @param targetTeam target team to query match history
- * @param limitN show latest N matches
- */
-public static void printTeamRecentMatches(Team targetTeam, int limitN) {
-    List<MatchRecord> teamAllMatches = new ArrayList<>();
-    // Filter all matches that this team participated
-    for (MatchRecord record : matchRecordList) {
-        boolean isTeamA = record.getTeamA().getTeamId() == targetTeam.getTeamId();
-        boolean isTeamB = record.getTeamB().getTeamId() == targetTeam.getTeamId();
-        if (isTeamA || isTeamB) {
-            teamAllMatches.add(record);
-        }
     }
-    // Take latest N records (match list ordered by creation date ascending)
-    int startIndex = Math.max(0, teamAllMatches.size() - limitN);
-    List<MatchRecord> recentMatches = teamAllMatches.subList(startIndex, teamAllMatches.size());
 
-    System.out.printf("\n=======  Last %d Match History of %s =====%n", limitN, targetTeam.getTeamName());
-    System.out.printf("%-12s | Opponent Team | Match Result%n", "Match Date");
-    System.out.println("------------------------------------------------------");
-    for (MatchRecord match : recentMatches) {
-        Team opponent;
-        if (match.getTeamA().getTeamId() == targetTeam.getTeamId()) {
-            opponent = match.getTeamB();
-        } else {
-            opponent = match.getTeamA();
+    // ======================  Match History: Get last N matches of target team ======================
+    /**
+    * Query latest N match records of target team, print opponent, date, final result
+     * @param targetTeam target team to query match history
+     * @param limitN show latest N matches
+     */
+    public static void printTeamRecentMatches(Team targetTeam, int limitN) {
+        List<MatchRecord> teamAllMatches = new ArrayList<>();
+        // Filter all matches that this team participated
+        for (MatchRecord record : matchRecordList) {
+            boolean isTeamA = record.getTeamA().getTeamId() == targetTeam.getTeamId();
+            boolean isTeamB = record.getTeamB().getTeamId() == targetTeam.getTeamId();
+            if (isTeamA || isTeamB) {
+                teamAllMatches.add(record);
+            }
         }
-        String resultText;
-        if ((match.getTeamA().getTeamId() == targetTeam.getTeamId() && MatchResult.WIN.name().equals(match.getMatchResult()))
-                || (match.getTeamB().getTeamId() == targetTeam.getTeamId() && MatchResult.LOSE.name().equals(match.getMatchResult()))) {
-            resultText = "WIN";
-        } else {
-            resultText = "LOSE";
+        // Take latest N records (match list ordered by creation date ascending)
+        int startIndex = Math.max(0, teamAllMatches.size() - limitN);
+        List<MatchRecord> recentMatches = teamAllMatches.subList(startIndex, teamAllMatches.size());
+
+        System.out.printf("\n=======  Last %d Match History of %s =====%n", limitN, targetTeam.getTeamName());
+        System.out.printf("%-12s | Opponent Team | Match Result%n", "Match Date");
+        System.out.println("------------------------------------------------------");
+        for (MatchRecord match : recentMatches) {
+            Team opponent;
+            if (match.getTeamA().getTeamId() == targetTeam.getTeamId()) {
+                opponent = match.getTeamB();
+            } else {
+                opponent = match.getTeamA();
+            }
+            String resultText;
+            if ((match.getTeamA().getTeamId() == targetTeam.getTeamId() && MatchResult.WIN.name().equals(match.getMatchResult()))
+                    || (match.getTeamB().getTeamId() == targetTeam.getTeamId() && MatchResult.LOSE.name().equals(match.getMatchResult()))) {
+                resultText = "WIN";
+            } else {
+                resultText = "LOSE";
+            }
+            System.out.printf("%-12s | %-13s | %s%n", match.getMatchDate(), opponent.getTeamName(), resultText);
         }
-        System.out.printf("%-12s | %-13s | %s%n", match.getMatchDate(), opponent.getTeamName(), resultText);
+        System.out.println("======================================================\n");
     }
-    System.out.println("======================================================\n");
-}
 }
