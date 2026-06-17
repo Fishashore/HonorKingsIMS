@@ -161,3 +161,5 @@ Built name lookup and detail print static methods, removed hero type output to m
 
 ### My decision
 I manually used methods into the Main class and checked each getter method matches my own entity classes. I manually ran the program and triggered the hero lookup test myself, confirmed all hero detail contents printed completely and stably with no runtime exceptions.
+
+## Prompts 12

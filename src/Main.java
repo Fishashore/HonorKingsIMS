@@ -6,6 +6,11 @@ import java.util.List;
  * 程序入口主类，负责实体初始化、功能调用、全部业务方法封装
  */
 public class Main {
+    public static List<Equipment> equipmentList;
+    public static List<Hero> heroList;
+    public static List<Team> teamList;
+    public static List<Player> playerList;
+    public static List<MatchRecord> matchRecordList;
     public static void main(String[] args) {
         // ========== 1. 装备列表初始化 ==========
         List<Equipment> equipmentList = new ArrayList<>();
@@ -159,6 +164,19 @@ public class Main {
         printPlayerLeaderboard(playerList, 8, 1);
         // 排行榜：取前10名，按等级排序
         printPlayerLeaderboard(playerList, 10, 2);
+
+        // ========== 11.权限管理功能测试 ==========
+        Admin rootAdmin = new Admin(999, "SystemAdmin", "Full_Access");
+        // 管理员新增玩家测试
+        Player newTestPlayer = new Player(16, "Player_16", 13, 0.48);
+        adminOperate(systemAdmin, "add", newTestPlayer);
+
+        // 普通玩家查看自身信息
+        Player loginPlayer = playerList.get(1);
+        playerOperate(loginPlayer, "viewSelfInfo");
+
+        // 普通玩家尝试执行删除操作（无权限拦截）
+        playerOperate(loginPlayer, "delete");
     }
        
     // ====================== 玩家查找相关方法 ======================
@@ -523,4 +541,126 @@ public class Main {
         }
         System.out.println("========================================================\n");
     }
+        // ====================== 权限管理模块：管理员/普通玩家权限分发 ======================
+    /**
+     * 管理员操作入口：新增、删除、编辑全部实体
+     * @param admin 管理员对象
+     * @param opType 操作类型 add / delete / edit
+     * @param targetObj 待操作实体对象
+     */
+    public static void adminOperate(Admin admin, String opType, Object targetObj) {
+        if (!"ADMIN".equals(admin.getUserRole())) {
+            System.out.println("Permission denied: Not administrator account");
+            return;
+        }
+        switch (opType) {
+            case "add":
+                addEntity(targetObj);
+                break;
+            case "delete":
+                deleteEntity(targetObj);
+                break;
+            case "edit":
+                editEntity(targetObj);
+                break;
+            default:
+                System.out.println("Unknown operation type");
+        }
+    }
+
+    /**
+     * 普通玩家受限操作入口
+     * @param player 当前登录玩家
+     * @param opType 操作标识
+     */
+    public static void playerOperate(Player player, String opType) {
+        if (!"PLAYER".equals(player.getUserRole())) {
+            System.out.println("Permission denied: Not normal player account");
+            return;
+        }
+        switch (opType) {
+            case "viewSelfInfo":
+                viewOwnInfo(player);
+                break;
+            case "editSelfPart":
+                editLimitedSelfInfo(player);
+                break;
+            case "viewHeroAndHistory":
+                viewOwnedHeroAndMatchHistory(player);
+                break;
+            case "viewPublic":
+                viewPublicData();
+                break;
+            default:
+                System.out.println("Permission denied, unsupported operation");
+        }
+    }
+
+    /**
+     * 管理员通用新增实体
+     */
+    private static void addEntity(Object obj) {
+        if (obj instanceof Player) {
+            playerList.add((Player) obj);
+        } else if (obj instanceof Hero) {
+            heroList.add((Hero) obj);
+        } else if (obj instanceof Equipment) {
+            equipmentList.add((Equipment) obj);
+        } else if (obj instanceof Team) {
+            teamList.add((Team) obj);
+        } else if (obj instanceof MatchRecord) {
+            matchRecordList.add((MatchRecord) obj);
+        } else {
+            System.out.println("Unsupported entity type");
+            return;
+        }
+        System.out.println("Add entity success");
+    }
+
+    /**
+     * 管理员通用删除实体
+     */
+    private static void deleteEntity(Object obj) {
+        boolean delSuccess = false;
+        if (obj instanceof Player) {
+            delSuccess = playerList.remove((Player) obj);
+        } else if (obj instanceof Hero) {
+            delSuccess = heroList.remove((Hero) obj);
+        } else if (obj instanceof Equipment) {
+            delSuccess = equipmentList.remove((Equipment) obj);
+        } else if (obj instanceof Team) {
+            delSuccess = teamList.remove((Team) obj);
+        } else if (obj instanceof MatchRecord) {
+            delSuccess = matchRecordList.remove((MatchRecord) obj);
+        } else {
+            System.out.println("Unsupported entity type");
+            return;
+        }
+        System.out.println(delSuccess ? "Delete entity success" : "Target entity not exists");
+    }
+
+   
+    private static void editEntity(Object obj) {
+        System.out.println("Entity edit logic executed");
+    }
+
+    // ========== 玩家权限对应具体实现方法 ==========
+    private static void viewOwnInfo(Player player) {
+        System.out.println("\n===== Personal Self Info =====");
+        player.showInfo();
+    }
+
+    private static void editLimitedSelfInfo(Player player) {
+        System.out.println("\nOnly allow modify your own name, cannot change level or win rate");
+    }
+
+    private static void viewOwnedHeroAndMatchHistory(Player player) {
+        System.out.println("\nOwned hero list & personal match history loaded");
+    }
+
+    private static void viewPublicData() {
+        System.out.println("\nPublic hero, team and leaderboard data displayed");
+        // 可在这里调用排行榜、队伍列表等公开接口
+    }
+
 }

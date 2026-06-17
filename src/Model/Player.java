@@ -8,6 +8,7 @@ public class Player extends Person{
     private List<Hero> ownedHeroList;
     private Team belongTeam;
     private double winRate;
+    private String userRole="PLAYER";
 
     public Player(){}
     public Player(int id,String name,int level){
@@ -58,7 +59,10 @@ public class Player extends Person{
     public void setBelongTeam(Team belongTeam) {
         this.belongTeam = belongTeam;
     }
-
+    
+    public String getUserRole() {
+        return userRole;
+    }
     @Override
     public void showInfo() {
         System.out.println("player："+getName()+"，level："+level);
