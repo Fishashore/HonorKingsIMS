@@ -163,3 +163,16 @@ Built name lookup and detail print static methods, removed hero type output to m
 I manually used methods into the Main class and checked each getter method matches my own entity classes. I manually ran the program and triggered the hero lookup test myself, confirmed all hero detail contents printed completely and stably with no runtime exceptions.
 
 ## Prompts 12
+Time: 2026-06-17
+Tool/Model: Test/Reeview Agent
+Related Commit: 50939e4
+
+### My prompt
+You act as Test-Agent to inspect my complete Main.java source code, find compile errors and hidden runtime bugs, refactor the full code completely without removing any original test logic, output a fully runnable corrected Main class.
+
+### AI Response Summary
+Identified two core hidden defects: local list shadow static global collection, duplicate Admin variable declaration;
+Clean all invalid bugs: parameter labels in constructor and method parameters.
+
+### My decision
+I manually overwrite the whole Main.java file with the repaired complete code provided by Test-Agent.
