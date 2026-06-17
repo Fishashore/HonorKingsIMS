@@ -113,4 +113,4 @@ Huamn decision:
 Reviewed the feedback provided by AI-Review, manually applied the optimized initialization code to the project source file, conducted full program compilation and manual running tests to validate the repair effect, and archived relevant bug analysis and modification records in project documents.
 
 Related commits:
-- 
+- ac51380
